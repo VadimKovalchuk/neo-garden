@@ -22,7 +22,7 @@ The repository begins as a Python scaffold, not a working irrigation system. Tre
 - ESP32 controllers own device I/O and local safety enforcement; they must not rely on the host or internet for safety.
 - Keep irrigation domain decisions independent of UI, network, persistence and hardware-specific APIs. Integrate external components through explicit interfaces and test doubles.
 - Prefer one deployable host service initially; introduce separate services only when requirements justify them.
-- A single private GitHub repository is the starting recommendation. Introduce a separate firmware directory and shared protocol documentation once their designs are approved.
+- Keep host code and documentation in one public GitHub repository. Introduce a separate firmware directory and shared protocol documentation once their designs are approved.
 
 ## Irrigation safety and reliability
 
@@ -42,16 +42,19 @@ The repository begins as a Python scaffold, not a working irrigation system. Tre
 - Use JetBrains MCP inspections and semantic tools where available; they supplement, not replace, executable checks.
 - After the tooling bootstrap, run these relevant checks from the project root:
   - `uv lock --check`
+  - `uv sync --locked`
   - `uv run --locked ruff check .`
   - `uv run --locked ruff format --check .`
   - `uv run --locked mypy src`
-  - `uv run --locked pytest`
+  - `uv run --locked pytest --cov=neo_garden --cov-report=term-missing`
+  - `uv build`
+- Pin GitHub Actions to verified full commit SHAs. Keep CI read-only and independent of repository secrets and physical devices.
 - Do not claim tests or integrations passed unless actually executed. Record unavailable tools, skipped tests and unverified platform compatibility. Build and validate on the target platform before claiming Raspberry Pi compatibility.
 - Do not enforce a numerical coverage gate without an approved risk-based target.
 
 ## Repository and documentation
 
-- Use the private GitHub repository as the source of truth once configured. Work in focused changes; keep secrets, virtual environments, caches, build outputs and machine-specific IDE settings out of version control.
+- Use the public [neo-garden repository](https://github.com/VadimKovalchuk/neo-garden) as the source of truth. Review files and commit metadata for personal information before publication. Keep secrets, virtual environments, caches, build outputs and machine-specific IDE settings out of version control.
 - Keep `README.md` current. Document requirements, architecture, safety behavior and protocol contracts in `docs/` as decisions are approved; use ADRs for significant decisions.
 - Treat approved requirements and ADRs as authoritative for implementation. Flag inconsistencies rather than silently resolving them.
 - No direct deployment, firmware flashing, remote push, destructive operation or production-device test without separate approval.

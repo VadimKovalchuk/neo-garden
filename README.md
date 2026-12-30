@@ -5,6 +5,11 @@ will host the web UI and API. ESP32 controllers will handle local device I/O and
 safety. The current command prints `Hello from neo-garden!` and exits. There is
 no irrigation logic, web service or hardware integration.
 
+The [GitHub repository](https://github.com/VadimKovalchuk/neo-garden) is public
+and uses the [MIT license](LICENSE). Use placeholders for installation details.
+Keep credentials, private network settings and device identifiers out of commits,
+issue reports and logs.
+
 ## Local development
 
 Install uv and Python 3.13.x. From the project root, run the following commands
@@ -18,6 +23,11 @@ uv run --locked neo-garden
 ```
 
 ## Validation
+
+The [CI workflow](.github/workflows/ci.yml) checks pushes to `main` and pull
+requests targeting `main` on Ubuntu with Python 3.13 and uv 0.12.6. It verifies
+the lockfile, synchronizes dependencies and runs the checks below with coverage.
+It does not publish packages, deploy code or contact controllers.
 
 Run these checks from the same directory. They require no IDE or hardware.
 
